@@ -378,11 +378,13 @@ proxy-groups: #!replace
     lazy: true
 
 rule-providers: #!replace
+  # 精简广告域名集：高效域名索引；保留“广告拦截”策略组，可随时选择 DIRECT 关闭。
+  # 比完整版覆盖少（尤其关键字/IP 广告规则），换取更低的资源占用与误杀风险。
   advertising:
     type: http
-    behavior: classical
-    url: "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Advertising/Advertising.yaml"
-    path: "./ruleset/Advertising.yaml"
+    behavior: domain
+    url: "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/AdvertisingLite/AdvertisingLite_Domain.yaml"
+    path: "./ruleset/AdvertisingLite_Domain.yaml"
     interval: 86400
   lan:
     type: http
@@ -419,18 +421,6 @@ rule-providers: #!replace
     behavior: classical
     url: "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/OpenAI/OpenAI.yaml"
     path: "./ruleset/OpenAI.yaml"
-    interval: 86400
-  claude:
-    type: http
-    behavior: classical
-    url: "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Claude/Claude.yaml"
-    path: "./ruleset/Claude.yaml"
-    interval: 86400
-  anthropic:
-    type: http
-    behavior: classical
-    url: "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Anthropic/Anthropic.yaml"
-    path: "./ruleset/Anthropic.yaml"
     interval: 86400
   gemini:
     type: http
@@ -479,12 +469,6 @@ rule-providers: #!replace
     behavior: classical
     url: "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/GitHub/GitHub.yaml"
     path: "./ruleset/GitHub.yaml"
-    interval: 86400
-  npmjs:
-    type: http
-    behavior: classical
-    url: "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Npmjs/Npmjs.yaml"
-    path: "./ruleset/Npmjs.yaml"
     interval: 86400
   docker:
     type: http
@@ -671,8 +655,10 @@ rules: #!replace
   - "RULE-SET,bytedance,字节跳动"
   - "RULE-SET,chinamedia,国内网站"
   - "RULE-SET,openai,OpenAI / Claude"
-  - "RULE-SET,claude,OpenAI / Claude"
-  - "RULE-SET,anthropic,OpenAI / Claude"
+  # 原 Claude/Anthropic 两组各 3 条，公共域名已由前面的 DOMAIN-SUFFIX 匹配。
+  # 两个额外的精确域名在此保留，避免丢失原有分流覆盖。
+  - "DOMAIN,cdn.usefathom.com,OpenAI / Claude"
+  - "DOMAIN,servd-anthropic-website.b-cdn.net,OpenAI / Claude"
   - "RULE-SET,gemini,Gemini"
   - "RULE-SET,copilot,ChatGPT 自动优选"
   - "RULE-SET,youtube,国外媒体"
@@ -681,7 +667,6 @@ rules: #!replace
   - "RULE-SET,tiktok,国外媒体"
   - "RULE-SET,globalmedia,国外媒体"
   - "RULE-SET,github,国外网站"
-  - "RULE-SET,npmjs,国外网站"
   - "RULE-SET,docker,国外网站"
   - "RULE-SET,python,国外网站"
   - "RULE-SET,gitlab,国外网站"
