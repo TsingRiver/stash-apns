@@ -27,7 +27,7 @@
 # SOFTWARE.
 # Generated from the unified strategy model
 name: "📬 APNs + Rules 一体化"
-desc: "保留 Rules、APNs 与 OpenAI/Claude 独立分流；新增 PS5/Netflix 策略组，支持全部节点与家宽②固定出口。"
+desc: "APNs、OpenAI / Claude、Google 全家桶（含 Gemini 和 YouTube）、PS5 和 Netflix 独立分流，支持全部节点与家宽②固定出口。"
 homepage: https://github.com/TsingRiver/stash-apns
 author: Rules contributors / TsingRiver
 category: Policy
@@ -158,9 +158,9 @@ proxy-groups: #!replace
     interval: 300
     tolerance: 100
     lazy: true
-  - name: "Gemini"
+  - name: "Google 全家桶"
     type: select
-    icon: "https://raw.githubusercontent.com/lobehub/lobe-icons/master/packages/static-png/light/gemini-color.png"
+    icon: "https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Google.png"
     proxies:
       - "自动选择"
       - "节点选择"
@@ -613,28 +613,31 @@ rules: #!replace
   - "DOMAIN-SUFFIX,sonyentertainmentnetwork.com,🎮 PlayStation / PS5"
   - "DOMAIN-SUFFIX,openai.com,OpenAI / Claude"
   - "DOMAIN-SUFFIX,chatgpt.com,OpenAI / Claude"
-  - "DOMAIN,gemini.google.com,Gemini"
-  - "DOMAIN,aistudio.google.com,Gemini"
-  - "DOMAIN,generativelanguage.googleapis.com,Gemini"
   - "DOMAIN-SUFFIX,anthropic.com,OpenAI / Claude"
   - "DOMAIN-SUFFIX,claude.ai,OpenAI / Claude"
   - "DOMAIN-SUFFIX,claude.com,OpenAI / Claude"
   - "DOMAIN-SUFFIX,claude.app,OpenAI / Claude"
   - "DOMAIN-SUFFIX,claudeusercontent.com,OpenAI / Claude"
   - "DOMAIN-SUFFIX,claudemcpcontent.com,OpenAI / Claude"
-  - "DOMAIN-SUFFIX,googlevideo.com,国外媒体"
-  - "DOMAIN-SUFFIX,youtube.com,国外媒体"
-  - "DOMAIN-SUFFIX,ytimg.com,国外媒体"
+  # Gemini、AI Studio 和生成式语言 API 由 google.com 和 googleapis.com 覆盖。
+  - "DOMAIN-SUFFIX,google.com,Google 全家桶"
+  - "DOMAIN-SUFFIX,googleapis.com,Google 全家桶"
+  - "DOMAIN-SUFFIX,gstatic.com,Google 全家桶"
+  - "DOMAIN-SUFFIX,googleusercontent.com,Google 全家桶"
+  - "DOMAIN-SUFFIX,ggpht.com,Google 全家桶"
+  - "DOMAIN-SUFFIX,google.dev,Google 全家桶"
+  - "DOMAIN-SUFFIX,google,Google 全家桶"
+  - "DOMAIN-SUFFIX,goog,Google 全家桶"
+  - "DOMAIN-SUFFIX,gmail.com,Google 全家桶"
+  - "DOMAIN-SUFFIX,googlevideo.com,Google 全家桶"
+  - "DOMAIN-SUFFIX,youtube.com,Google 全家桶"
+  - "DOMAIN-SUFFIX,youtu.be,Google 全家桶"
+  - "DOMAIN-SUFFIX,ytimg.com,Google 全家桶"
   - "DOMAIN-SUFFIX,telegram.org,即时通讯"
   - "DOMAIN-SUFFIX,t.me,即时通讯"
   - "DOMAIN-SUFFIX,discord.com,即时通讯"
   - "DOMAIN-SUFFIX,discordapp.com,即时通讯"
   - "DOMAIN-SUFFIX,whop.com,即时通讯"
-  - "DOMAIN-SUFFIX,google.com,国外网站"
-  - "DOMAIN-SUFFIX,googleapis.com,国外网站"
-  - "DOMAIN-SUFFIX,gstatic.com,国外网站"
-  - "DOMAIN-SUFFIX,googleusercontent.com,国外网站"
-  - "DOMAIN-SUFFIX,ggpht.com,国外网站"
   - "DOMAIN-SUFFIX,github.com,国外网站"
   - "DOMAIN-SUFFIX,githubusercontent.com,国外网站"
   - "DOMAIN-SUFFIX,githubassets.com,国外网站"
@@ -650,6 +653,10 @@ rules: #!replace
   - "RULE-SET,playstation,🎮 PlayStation / PS5"
   - "RULE-SET,advertising,广告拦截"
   - "RULE-SET,lan,国内网站"
+  # 在通用地区和媒体规则前匹配 Google 各服务，保留上方广告拦截和局域网规则的优先级。
+  - "RULE-SET,gemini,Google 全家桶"
+  - "RULE-SET,youtube,Google 全家桶"
+  - "RULE-SET,google,Google 全家桶"
   - "RULE-SET,bilibili,国内网站"
   - "RULE-SET,china,国内网站"
   - "RULE-SET,bytedance,字节跳动"
@@ -659,9 +666,7 @@ rules: #!replace
   # 两个额外的精确域名在此保留，避免丢失原有分流覆盖。
   - "DOMAIN,cdn.usefathom.com,OpenAI / Claude"
   - "DOMAIN,servd-anthropic-website.b-cdn.net,OpenAI / Claude"
-  - "RULE-SET,gemini,Gemini"
   - "RULE-SET,copilot,ChatGPT 自动优选"
-  - "RULE-SET,youtube,国外媒体"
   - "RULE-SET,netflix,🎬 Netflix"
   - "RULE-SET,spotify,国外媒体"
   - "RULE-SET,tiktok,国外媒体"
@@ -673,7 +678,6 @@ rules: #!replace
   - "RULE-SET,scholar,国外网站"
   - "RULE-SET,wikipedia,国外网站"
   - "RULE-SET,stackexchange,国外网站"
-  - "RULE-SET,google,国外网站"
   - "RULE-SET,telegram,即时通讯"
   - "RULE-SET,discord,即时通讯"
   - "RULE-SET,twitter,国外网站"
